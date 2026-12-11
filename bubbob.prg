@@ -3980,7 +3980,7 @@ BEGIN
             //Delay before starting
             FRAME( 2500 );
             Text_id3 = Write( font_s, ret_xtext( 0 ), ret_ytext( 18 ), 3, "FOR:" );
-            Write( font_s, ret_xtext( 5 ), ret_ytext( 18 ), 3, key_dis[ key_to_rec ] );
+            Text_id4 = Write( font_s, ret_xtext( 5 ), ret_ytext( 18 ), 3, key_dis[ key_to_rec ] );
             LOOP
                 scan_key = keyboard.scan_code; //key pressed by user
                 //Special keys
@@ -4022,7 +4022,8 @@ BEGIN
                     END
                 END
                 FRAME;
-                //Display next key to enter
+                //Display next key to enter (borra el texto anterior: antes se acumulaba uno por frame)
+                write_delete( Text_id4 );
                 Text_id4 = Write( font_s, ret_xtext( 5 ), ret_ytext( 18 ), 3, key_dis[ key_to_rec ] );
             END
             //Delete enter text prompts
